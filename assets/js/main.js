@@ -45,7 +45,7 @@ function calc(){
   if(sel.length&&known){
     const m=monthly.reduce((a,s)=>a+s.cena,0), o=once.reduce((a,s)=>a+s.cena,0);
     if(freq==='1'){total=m+o;sub='jednorázově bez DPH, orientačně'}
-    else if(freq==='6'){total=Math.round(m*(1-C.sleva6mesicu));sub=`měsíčně bez DPH při spolupráci na 6 měsíců${o?' + '+kc(o)+' jednorázově':''}, orientačně`}
+    else if(freq==='12'){total=Math.round(m*(1-C.sleva12mesicu));sub=`měsíčně bez DPH při smlouvě na 12 měsíců${o?' + '+kc(o)+' jednorázově':''}, orientačně`}
     else{total=m||o;sub=m?`měsíčně bez DPH${o?' + '+kc(o)+' jednorázově':''}, orientačně`:'jednorázově bez DPH, orientačně'}
   } else if(sel.length){sub='přesná cena po domluvě'}
   $('#totalsub').textContent=sub; animateTo(total);
@@ -54,7 +54,7 @@ $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{picked.add(a.datase
 $('#poptavka').addEventListener('submit',e=>{
   e.preventDefault();
   const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+s.nazev).join('\n')||'- (nic nevybráno)';
-  const f={'1':'Jednorázově','m':'Měsíčně','6':'Na 6 měsíců'}[freq];
+  const f={'1':'Jednorázově','m':'Měsíčně','12':'Na 12 měsíců (smlouva na 12 měsíců)'}[freq];
   const ai=$$('#aipick button').find(b=>b.getAttribute('aria-pressed')==='true').textContent;
   const body=`Dobrý den,\n\nchci se domluvit na přesné nabídce.\n\nSlužby:\n${sel}\nFrekvence: ${f}\nAI: ${ai}\nMůj e-mail: ${$('#email').value}\n`;
   location.href=`mailto:${C.email}?subject=${encodeURIComponent('Poptávka z webu Frekls')}&body=${encodeURIComponent(body)}`;

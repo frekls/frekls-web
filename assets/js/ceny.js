@@ -13,8 +13,8 @@ window.FREKLS_CENY = {
     { id: "newslettery",      nazev: "Newslettery",                  cena: null, typ: "mesicne" },
     { id: "shoptet",          nazev: "Custom web na Shoptetu",       cena: null, typ: "jednorazove" }
   ],
-  // sleva při spolupráci na 6 měsíců (0.1 = 10 %)
-  sleva6mesicu: 0.1,
+  // sleva při smlouvě na 12 měsíců (0.1 = 10 %)
+  sleva12mesicu: 0.1,
   // kam chodí poptávky z kalkulačky
   email: "hello@ohmyads.cz"
 };
