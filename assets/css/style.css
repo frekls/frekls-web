@@ -91,16 +91,20 @@ nav.main ul a:hover{color:var(--gold)}
 .shop h3{font:400 clamp(38px,4.5vw,56px)/1 var(--serif);margin:18px 0 14px}
 .shop p{color:var(--tx2);max-width:520px}
 .shop .btn{margin-top:22px}
-.mock{position:relative;height:300px}
-.brw{position:absolute;left:0;top:0;width:85%;height:270px;border-radius:14px;background:var(--tx);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8)}
+.mock{position:relative;height:360px}
+.brw{position:absolute;left:0;top:0;width:88%;height:320px;border-radius:14px;background:var(--tx);overflow:hidden;box-shadow:0 30px 60px -20px rgba(0,0,0,.8);display:flex;flex-direction:column}
+.brw .scr{flex:1;overflow:hidden;position:relative}
+.brw .scr img{width:100%;height:auto;animation:shopscroll 26s ease-in-out infinite alternate}
+.brw.m .scr img{animation-duration:30s;animation-delay:-6s}
+@keyframes shopscroll{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 300px))}}
+.brw .notch{height:18px;background:#F5EFE6;position:relative}.brw .notch:after{content:"";position:absolute;left:50%;top:5px;width:44px;height:8px;border-radius:6px;background:#0A0A0B;transform:translateX(-50%)}
 .brw .bar{height:28px;background:#E4DDD3;display:flex;align-items:center;gap:6px;padding:0 10px}
 .brw .bar i{width:9px;height:9px;border-radius:50%;background:#C9C0B5}
 .brw .bar span{margin-left:10px;font:500 10px var(--mono);color:#8A847C;background:var(--tx);padding:3px 10px;border-radius:10px}
-.brw .pg{padding:14px;animation:scrollpg 9s ease-in-out infinite alternate}
 .brw .hb{height:110px;border-radius:10px;background:linear-gradient(120deg,var(--rose),var(--gold))}
 .brw .pr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
 .brw .pr i{height:90px;border-radius:8px;background:#E4DDD3}
-.brw.m{left:auto;right:0;top:50px;width:150px;height:240px;border-radius:22px;border:5px solid var(--bg)}
+.brw.m{left:auto;right:0;top:70px;width:150px;height:290px;border-radius:24px;border:5px solid #000}
 .brw.m .pr{grid-template-columns:1fr 1fr}
 @keyframes scrollpg{to{transform:translateY(-60px)}}
 .svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
