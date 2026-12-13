@@ -56,7 +56,7 @@ $('#poptavka').addEventListener('submit',e=>{
   const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+s.nazev).join('\n')||'- (nic nevybráno)';
   const f={'1':'Jednorázově','m':'Měsíčně','6':'Na 6 měsíců'}[freq];
   const ai=$$('#aipick button').find(b=>b.getAttribute('aria-pressed')==='true').textContent;
-  const body=`Dobrý den,\n\nchci přesnou nabídku.\n\nSlužby:\n${sel}\nFrekvence: ${f}\nAI: ${ai}\nMůj e-mail: ${$('#email').value}\n`;
+  const body=`Dobrý den,\n\nchci se domluvit na přesné nabídce.\n\nSlužby:\n${sel}\nFrekvence: ${f}\nAI: ${ai}\nMůj e-mail: ${$('#email').value}\n`;
   location.href=`mailto:${C.email}?subject=${encodeURIComponent('Poptávka z webu Frekls')}&body=${encodeURIComponent(body)}`;
   guideReact('radost','Díky! <b>Brzy se ozveme</b> ✦');
 });
