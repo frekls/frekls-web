@@ -21,7 +21,7 @@ const C=window.FREKLS_CENY, opts=$('#opts'), picked=new Set();
 let freq='m';
 C.sluzby.forEach(s=>{
   const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.id=s.id;b.setAttribute('aria-pressed','false');
-  b.innerHTML=`<span class="bx" aria-hidden="true"></span><span><b>${s.nazev}</b><small>od ${s.cena?kc(s.cena):'— Kč'} ${s.typ==='mesicne'?'/ měs.':'jednorázově'}</small></span>`;
+  b.innerHTML=`<span class="bx" aria-hidden="true"></span><span><b>${s.nazev}</b><small>orientačně od ${s.cena?kc(s.cena):'— Kč'} ${s.typ==='mesicne'?'/ měs.':'jednorázově'}</small></span>`;
   b.addEventListener('click',()=>{picked.has(s.id)?picked.delete(s.id):picked.add(s.id);calc();guideReact('premysli')});
   opts.appendChild(b);
 });
@@ -38,16 +38,16 @@ function animateTo(v){
 function calc(){
   $$('.opt').forEach(b=>b.setAttribute('aria-pressed',picked.has(b.dataset.id)));
   const sel=C.sluzby.filter(s=>picked.has(s.id)), lines=$('#lines');
-  lines.innerHTML=sel.length?sel.map(s=>`<li><span>${s.nazev}</span><b>od ${s.cena?kc(s.cena):'— Kč'}</b></li>`).join(''):'<li class="empty">Zatím nic nevybráno</li>';
+  lines.innerHTML=sel.length?sel.map(s=>`<li><span>${s.nazev}</span><b>orientačně od ${s.cena?kc(s.cena):'— Kč'}</b></li>`).join(''):'<li class="empty">Zatím nic nevybráno</li>';
   const monthly=sel.filter(s=>s.typ==='mesicne'), once=sel.filter(s=>s.typ!=='mesicne');
   const known=sel.every(s=>typeof s.cena==='number');
-  let total=null, sub='měsíčně bez DPH';
+  let total=null, sub='měsíčně bez DPH, orientačně';
   if(sel.length&&known){
     const m=monthly.reduce((a,s)=>a+s.cena,0), o=once.reduce((a,s)=>a+s.cena,0);
-    if(freq==='1'){total=m+o;sub='jednorázově bez DPH'}
-    else if(freq==='6'){total=Math.round(m*(1-C.sleva6mesicu));sub=`měsíčně bez DPH, při spolupráci na 6 měsíců${o?' + '+kc(o)+' jednorázově':''}`}
-    else{total=m||o;sub=m?`měsíčně bez DPH${o?' + '+kc(o)+' jednorázově':''}`:'jednorázově bez DPH'}
-  } else if(sel.length){sub='přesnou cenu vám pošleme'}
+    if(freq==='1'){total=m+o;sub='jednorázově bez DPH, orientačně'}
+    else if(freq==='6'){total=Math.round(m*(1-C.sleva6mesicu));sub=`měsíčně bez DPH při spolupráci na 6 měsíců${o?' + '+kc(o)+' jednorázově':''}, orientačně`}
+    else{total=m||o;sub=m?`měsíčně bez DPH${o?' + '+kc(o)+' jednorázově':''}, orientačně`:'jednorázově bez DPH, orientačně'}
+  } else if(sel.length){sub='přesná cena po domluvě'}
   $('#totalsub').textContent=sub; animateTo(total);
 }
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{picked.add(a.dataset.pick);calc()}));
