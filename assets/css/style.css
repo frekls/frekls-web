@@ -134,6 +134,8 @@ nav.main ul a:hover{color:var(--gold)}
 .opt b{display:block;font-size:15px;font-weight:600}.opt em{display:block;font-style:normal;font-size:13px;color:var(--tx2);margin:1px 0 2px}.opt small{font:500 12px var(--mono);color:var(--mute)}
 .seg{display:flex;gap:8px;margin-bottom:30px;flex-wrap:wrap}
 .seg button{flex:1;min-width:130px;padding:13px;border-radius:12px;border:1px solid #2E2E35;font-size:14px;color:var(--tx2);min-height:48px}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.freqnote{font-size:13px;color:var(--rose);margin:-18px 0 26px}
 .seg button small{display:block;font:500 11px var(--mono);color:var(--mute);margin-top:4px;letter-spacing:.5px}
 .seg button[aria-pressed=true]{border-color:var(--rose);color:var(--tx);background:rgba(233,175,184,.1)}
 .cout{background:linear-gradient(150deg,#E6CC9E,#B8925A);border-radius:24px;padding:clamp(24px,3vw,38px);color:var(--bg);position:sticky;top:100px}

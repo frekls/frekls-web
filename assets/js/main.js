@@ -42,6 +42,9 @@ function calc(){
   lines.innerHTML=sel.length?sel.map(s=>`<li><span>${s.nazev}</span><b>orientačně od ${s.cena?kc(s.cena):'— Kč'}</b></li>`).join(''):'<li class="empty">Zatím nic nevybráno</li>';
   const monthly=sel.filter(s=>s.typ==='mesicne'), once=sel.filter(s=>s.typ!=='mesicne');
   const known=sel.every(s=>typeof s.cena==='number');
+  const onlyOnce=sel.length>0&&monthly.length===0;
+  $$('#freq button').forEach(b=>{b.disabled=onlyOnce;b.setAttribute('aria-pressed',!onlyOnce&&b.dataset.f===freq)});
+  $('#freqnote').hidden=!onlyOnce;
   let total=null, sub='měsíčně bez DPH, orientačně';
   if(sel.length&&known){
     const m=monthly.reduce((a,s)=>a+s.cena,0), o=once.reduce((a,s)=>a+s.cena,0);
