@@ -15,6 +15,7 @@ window.FREKLS_CENY = {
     { id: "grafika",          nazev: "Grafika",                      popis: "logo a brand identity",            cena: 28000, typ: "jednorazove" },
     { id: "merch",            nazev: "Merch",                        popis: "zařídíme od návrhu po produkt",    cena: 22000, typ: "jednorazove" },
     { id: "influenceri",      nazev: "Spolupráce s influencery",     cena: 9000, typ: "mesicne" },
+    { id: "copywriting",      nazev: "Copywriting",                  cena: 8000, typ: "mesicne" },
     { id: "newslettery",      nazev: "Newslettery",                  cena: 8000, typ: "mesicne" },
     { id: "shoptet-hero",     nazev: "Custom web na Shoptetu – 1 hero produkt",        cena: 29000, typ: "jednorazove", skupina: "shoptet" },
     { id: "shoptet-eshop",    nazev: "Custom web na Shoptetu – e-shop s více produkty", cena: 48000, typ: "jednorazove", skupina: "shoptet" }
