@@ -45,12 +45,12 @@ function calc(){
   const onlyOnce=sel.length>0&&monthly.length===0;
   $$('#freq button').forEach(b=>{b.disabled=onlyOnce;b.setAttribute('aria-pressed',!onlyOnce&&b.dataset.f===freq)});
   $('#freqnote').hidden=!onlyOnce;
-  let total=null, sub='měsíčně bez DPH, orientačně';
+  let total=null, sub='měsíčně, orientačně';
   if(sel.length&&known){
     const m=monthly.reduce((a,s)=>a+s.cena,0), o=once.reduce((a,s)=>a+s.cena,0);
     const mm=freq==='12'?Math.round(m*(1-C.sleva12mesicu)):m;
-    if(m){total=mm;sub=`měsíčně bez DPH${freq==='12'?' při smlouvě na 12 měsíců':''}${o?' + '+kc(o)+' jednorázově':''}, orientačně`}
-    else{total=o;sub='jednorázově bez DPH, orientačně'}
+    if(m){total=mm;sub=`měsíčně${freq==='12'?' při smlouvě na 12 měsíců':''}${o?' + '+kc(o)+' jednorázově':''}, orientačně`}
+    else{total=o;sub='jednorázově, orientačně'}
   } else if(sel.length){sub='přesná cena po domluvě'}
   $('#totalsub').textContent=sub; animateTo(total);
 }

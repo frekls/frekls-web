@@ -1,6 +1,6 @@
 /*
   CENY DO KALKULAČKY – tady je měň.
-  cena: číslo v Kč bez DPH (např. 9900). null = zobrazí se „—“ (cenu zatím nemáme).
+  cena: konečná cena v Kč (nejsme plátci DPH) (např. 9900). null = zobrazí se „—“ (cenu zatím nemáme).
   typ: "mesicne" nebo "jednorazove".
   popis: nepovinný malý popisek pod názvem.
   skupina: služby se stejnou skupinou se navzájem vylučují (jde vybrat jen jednu).
