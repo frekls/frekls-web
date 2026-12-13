@@ -58,7 +58,7 @@ $('#poptavka').addEventListener('submit',e=>{
   const ai=$$('#aipick button').find(b=>b.getAttribute('aria-pressed')==='true').textContent;
   const body=`Dobrý den,\n\nchci přesnou nabídku.\n\nSlužby:\n${sel}\nFrekvence: ${f}\nAI: ${ai}\nMůj e-mail: ${$('#email').value}\n`;
   location.href=`mailto:${C.email}?subject=${encodeURIComponent('Poptávka z webu Frekls')}&body=${encodeURIComponent(body)}`;
-  guideReact('radost','Díky! <b>Ozveme se</b> do 24 hodin ✦');
+  guideReact('radost','Díky! <b>Brzy se ozveme</b> ✦');
 });
 calc();
 
