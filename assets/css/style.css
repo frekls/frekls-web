@@ -178,7 +178,11 @@ nav.main ul a:hover{color:var(--gold)}
 .lightbox.on{display:flex}
 .lightbox .in{max-width:900px;width:100%;text-align:center}
 .lightbox .ph{aspect-ratio:4/3;border-radius:20px;display:flex;align-items:center;justify-content:center;font:400 italic 56px var(--serif);color:rgba(255,255,255,.7)}
-.lightbox p{color:var(--tx2);margin-top:18px}
+.lightbox p{color:var(--tx2);margin-top:18px}.lightbox p a{color:var(--gold);text-decoration:underline}
+.lightbox .shot{max-height:76vh;overflow-y:auto;border-radius:16px;border:1px solid #33333A;background:#fff}
+.lightbox .shot img{width:100%;height:auto}
+.lightbox .ph[hidden],.lightbox .shot[hidden]{display:none}
+.case .img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
 .lightbox .x{position:absolute;top:20px;right:24px;width:52px;height:52px;border-radius:50%;border:1px solid #4a4a52;font-size:22px}
 
 /* AI */

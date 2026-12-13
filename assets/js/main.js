@@ -76,7 +76,10 @@ $$('#filters button').forEach(b=>b.addEventListener('click',()=>{
 $('#prev').addEventListener('click',()=>track.scrollBy({left:-340,behavior:'smooth'}));
 $('#next').addEventListener('click',()=>track.scrollBy({left:340,behavior:'smooth'}));
 const lb=$('#lb');
-$$('.case').forEach(k=>k.addEventListener('click',()=>{$('#lbph').style.background=k.dataset.bg;$('#lbph').textContent=k.dataset.t;$('#lbt').innerHTML=k.dataset.d;lb.classList.add('on');$('#lbx').focus()}));
+$$('.case').forEach(k=>k.addEventListener('click',()=>{
+  const im=k.dataset.img; $('#lbph').hidden=!!im; $('#lbshot').hidden=!im;
+  if(im){$('#lbimg').src=im;$('#lbimg').alt=k.dataset.t;$('#lbshot').scrollTop=0}else{$('#lbph').style.background=k.dataset.bg;$('#lbph').textContent=k.dataset.t}
+  $('#lbt').innerHTML='<b>'+k.dataset.t+'</b> – '+k.dataset.d;lb.classList.add('on');$('#lbx').focus()}));
 const closeLb=()=>lb.classList.remove('on');
 $('#lbx').addEventListener('click',closeLb);lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
