@@ -229,7 +229,7 @@ footer{background:#060607;color:var(--mute);padding:70px 0 36px;border-top:1px s
 .fgrid a,.fgrid span{display:block;color:var(--tx);margin-bottom:9px}
 .fgrid a:hover{color:var(--gold)}
 .fgrid .mail{font:400 clamp(26px,4vw,34px) var(--serif);overflow-wrap:anywhere}
-.fbig{margin:40px 0 10px;max-width:520px}
+.fbig{margin:40px 0 10px;max-width:220px}
 .fbot{display:flex;justify-content:space-between;gap:20px;font-size:13px;flex-wrap:wrap}
 @media(max-width:760px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
 
