@@ -19,10 +19,11 @@ $$('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*0.08)+'s';io.observe(
 /* calculator */
 const C=window.FREKLS_CENY, opts=$('#opts'), picked=new Set();
 let freq='m';
+function pick(id){const s=C.sluzby.find(x=>x.id===id);if(!s)return;if(s.skupina)C.sluzby.filter(x=>x.skupina===s.skupina).forEach(x=>picked.delete(x.id));picked.add(id)}
 C.sluzby.forEach(s=>{
   const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.id=s.id;b.setAttribute('aria-pressed','false');
   b.innerHTML=`<span class="bx" aria-hidden="true"></span><span><b>${s.nazev}</b><small>orientačně od ${s.cena?kc(s.cena):'— Kč'} ${s.typ==='mesicne'?'/ měs.':'jednorázově'}</small></span>`;
-  b.addEventListener('click',()=>{picked.has(s.id)?picked.delete(s.id):picked.add(s.id);calc();guideReact('premysli')});
+  b.addEventListener('click',()=>{if(picked.has(s.id))picked.delete(s.id);else{pick(s.id)}calc();guideReact('premysli')});
   opts.appendChild(b);
 });
 $$('#freq button').forEach(b=>b.addEventListener('click',()=>{freq=b.dataset.f;$$('#freq button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
@@ -50,7 +51,7 @@ function calc(){
   } else if(sel.length){sub='přesná cena po domluvě'}
   $('#totalsub').textContent=sub; animateTo(total);
 }
-$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{picked.add(a.dataset.pick);calc()}));
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{pick(a.dataset.pick);calc()}));
 $('#poptavka').addEventListener('submit',e=>{
   e.preventDefault();
   const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+s.nazev).join('\n')||'- (nic nevybráno)';
