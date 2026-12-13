@@ -8,7 +8,7 @@ window.FREKLS_CENY = {
     { id: "socialni-reklama", nazev: "Reklama na sociálních sítích", cena: 9000, typ: "mesicne" },
     { id: "google-sklik",     nazev: "Google, Sklik a Pinterest",    cena: 9000, typ: "mesicne" },
     { id: "obsah",            nazev: "Obsah a produkce",             cena: 24000, typ: "mesicne" },
-    { id: "sprava-fb-ig",     nazev: "Správa Facebooku a Instagramu", cena: null, typ: "mesicne" },
+    { id: "sprava-fb-ig",     nazev: "Správa Facebooku a Instagramu", cena: 12000, typ: "mesicne" },
     { id: "grafika",          nazev: "Grafika a merch",              cena: null, typ: "jednorazove" },
     { id: "newslettery",      nazev: "Newslettery",                  cena: null, typ: "mesicne" },
     { id: "shoptet",          nazev: "Custom web na Shoptetu",       cena: null, typ: "jednorazove" }
