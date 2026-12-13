@@ -5,7 +5,7 @@
 */
 window.FREKLS_CENY = {
   sluzby: [
-    { id: "socialni-reklama", nazev: "Reklama na sociálních sítích", cena: null, typ: "mesicne" },
+    { id: "socialni-reklama", nazev: "Reklama na sociálních sítích", cena: 9000, typ: "mesicne" },
     { id: "google-sklik",     nazev: "Google, Sklik a Pinterest",    cena: null, typ: "mesicne" },
     { id: "obsah",            nazev: "Obsah a produkce",             cena: null, typ: "mesicne" },
     { id: "sprava-fb-ig",     nazev: "Správa Facebooku a Instagramu", cena: null, typ: "mesicne" },
