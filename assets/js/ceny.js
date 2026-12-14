@@ -24,8 +24,11 @@ window.FREKLS_CENY = {
     { id: "influenceri",      nazev: "Spolupráce s influencery",     cena: 9000, eur: 400, typ: "mesicne", en: "Influencer collaborations" },
     { id: "copywriting",      nazev: "Copywriting",                  cena: 8000, eur: 350, typ: "mesicne", en: "Copywriting" },
     { id: "newslettery",      nazev: "Newslettery",                  cena: 8000, eur: 350, typ: "mesicne", en: "Newsletters" },
-    { id: "shoptet-hero",     nazev: "Custom web na Shoptetu – 1 hero produkt",        cena: 29000, eur: 1250, typ: "jednorazove", skupina: "shoptet", en: "Custom Shoptet web – 1 hero product" },
-    { id: "shoptet-eshop",    nazev: "Custom web na Shoptetu – e-shop s více produkty", cena: 48000, eur: 2000, typ: "jednorazove", skupina: "shoptet", en: "Custom Shoptet web – multi-product e-shop" }
+    { id: "shoptet",          nazev: "Custom web na Shoptetu",       typ: "jednorazove", en: "Custom Shoptet web",
+      varianty: [
+        { id: "hero",  nazev: "1 hero produkt",            kratce: "1 hero produkt",            cena: 39000, eur: 1650, en: "1 hero product",            kratce_en: "1 hero product" },
+        { id: "eshop", nazev: "E-shop s více produkty",    kratce: "e-shop s více produkty",    cena: 59000, eur: 2500, en: "Multi-product e-shop",      kratce_en: "multi-product e-shop" }
+      ] }
   ],
   // sleva při smlouvě na 12 měsíců (0.1 = 10 %)
   sleva12mesicu: 0.1,

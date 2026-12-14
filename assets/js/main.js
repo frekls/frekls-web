@@ -89,7 +89,7 @@ function calc(){
   } else if(sel.length){sub=T.deal}
   $('#totalsub').textContent=sub; animateTo(total);
 }
-$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{pick(a.dataset.pick);calc()}));
+$$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{const [id,v]=a.dataset.pick.split(':');pick(id);if(v)varSel[id]=v;calc()}));
 $('#poptavka').addEventListener('submit',e=>{
   e.preventDefault();
   if($('#web').value || Date.now()-loadedAt<4000) return; // robot: vyplnil skryté pole nebo odeslal moc rychle
