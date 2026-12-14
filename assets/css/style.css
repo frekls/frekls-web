@@ -294,3 +294,13 @@ footer{background:#060607;color:var(--mute);padding:70px 0 36px;border-top:1px s
 @media(max-width:520px){.hero .slogan.long .ln{white-space:normal}}
 @media(min-width:961px) and (max-width:1240px){.hero .slogan{font-size:5.2vw}.hero .slogan.long{font-size:3.5vw}}
 html,body{overflow-x:clip}
+.sub-hero{padding:clamp(40px,7vw,100px) 0 clamp(60px,8vw,110px)}
+.sub-hero h1{font:400 clamp(44px,6.4vw,96px)/.98 var(--serif);letter-spacing:-.02em;margin:22px 0 26px;max-width:15ch}
+.sub-hero .lead{font-size:clamp(18px,1.6vw,21px);color:var(--tx2);max-width:680px;margin-bottom:36px}
+.crumbs{font:500 12px var(--mono);letter-spacing:1px;color:var(--mute);margin-bottom:30px}
+.crumbs a{color:var(--mute)}.crumbs a:hover{color:var(--gold)}.crumbs span{color:var(--tx2)}
+.subpage .svc{min-height:220px}
+.qa p a{color:var(--gold);text-decoration:underline}
+:lang(zh-Hans) .sub-hero h1,:lang(zh-Hans) h2.big,:lang(zh-Hans) .svc h4,:lang(zh-Hans) .blk b,:lang(zh-Hans) .qa summary,:lang(zh-Hans) .cta h2{font-family:var(--serif),"Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:0}
+.where a{color:var(--tx2);text-decoration:underline;text-underline-offset:3px}.where a:hover{color:var(--gold)}
+:lang(zh-Hans) i.g,:lang(zh-Hans) i.r{font-style:normal}
