@@ -10,7 +10,7 @@ burger.addEventListener('click',()=>{const o=nav.classList.toggle('open');burger
 $$('#menu a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');burger.setAttribute('aria-expanded',false)}));
 
 /* hero words */
-requestAnimationFrame(()=>{$$('.hero h1 .w').forEach((w,i)=>w.style.transitionDelay=(i*0.12)+'s');$('#hero').classList.add('on')});
+requestAnimationFrame(()=>{$$('.hero .slogan .w').forEach((w,i)=>w.style.transitionDelay=(i*0.12)+'s');$('#hero').classList.add('on')});
 
 /* reveal */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});

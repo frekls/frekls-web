@@ -9,7 +9,7 @@ window.FREKLS_CENY = {
   sluzby: [
     { id: "socialni-reklama", nazev: "Reklama na sociálních sítích", cena: 12000, typ: "mesicne" },
     { id: "google-sklik",     nazev: "Google, Sklik a Pinterest",    cena: 12000, typ: "mesicne" },
-    { id: "obsah",            nazev: "Obsah a produkce",             cena: 26000, typ: "mesicne" },
+    { id: "obsah",            nazev: "Obsah/produkce pro sociální sítě",             cena: 26000, typ: "mesicne" },
     { id: "ugc",              nazev: "UGC produkce",                 cena: 12000, typ: "mesicne" },
     { id: "sprava-fb-ig",     nazev: "Správa Facebooku a Instagramu", cena: 12000, typ: "mesicne" },
     { id: "grafika",          nazev: "Grafika",                      popis: "logo a brand identity",            cena: 28000, typ: "jednorazove" },
