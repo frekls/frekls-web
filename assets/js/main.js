@@ -1,7 +1,19 @@
 (function(){
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const kc=n=>n.toLocaleString('cs-CZ')+' Kč';
+const EN=document.documentElement.lang==='en';
+const kc=n=>EN?'€'+n.toLocaleString('en-GB'):n.toLocaleString('cs-CZ')+' Kč';
+const P=s=>EN?s.eur:s.cena;
+const NA=EN?'€ —':'— Kč';
+const T=EN?{od:'from',m:'monthly',j:'one-off',none:'Nothing selected yet',msub:'monthly, estimate',m12:' with a 12-month contract',plus:' one-off',est:', estimate',jsub:'one-off, estimate',deal:'exact price on request',
+ fm:'Monthly',f12:'12 months (12-month contract)',nic:'- (nothing selected)',
+ body:(s,f,ai,e)=>`Hello,\n\nI'd like an exact quote.\n\nServices:\n${s}\nCommitment: ${f}\nAI: ${ai}\nMy e-mail: ${e}\n`,subj:'Enquiry from the Frekls website (EN)',
+ thx:'Thanks! <b>We’ll be in touch soon</b> ✦',hum:'Purely human? <b>Glasses and pencil it is.</b>',ai:'AI makes it <b>faster</b> ✦',hi:'Hi ✦ If you need anything, <b>drop us a line</b>.'}
+:{od:'orientačně od',m:'měsíčně',j:'jednorázově',none:'Zatím nic nevybráno',msub:'měsíčně, orientačně',m12:' při smlouvě na 12 měsíců',plus:' jednorázově',est:', orientačně',jsub:'jednorázově, orientačně',deal:'přesná cena po domluvě',
+ fm:'Měsíčně',f12:'Na 12 měsíců (smlouva na 12 měsíců)',nic:'- (nic nevybráno)',
+ body:(s,f,ai,e)=>`Dobrý den,\n\nchci se domluvit na přesné nabídce.\n\nSlužby:\n${s}\nFrekvence: ${f}\nAI: ${ai}\nMůj e-mail: ${e}\n`,subj:'Poptávka z webu Frekls',
+ thx:'Díky! <b>Brzy se ozveme</b> ✦',hum:'Čistě lidsky? <b>Beru brýle a tužku.</b>',ai:'S AI to <b>jde rychleji</b> ✦',hi:'Ahoj ✦ Kdyby něco, <b>napiš nám</b>.'};
+const nm=s=>EN&&s.en?s.en:s.nazev, ds=s=>EN?(s.popis_en||''):(s.popis||'');
 
 /* nav */
 const nav=$('#nav'), burger=$('#burger');
@@ -27,7 +39,7 @@ let freq='m';
 function pick(id){const s=C.sluzby.find(x=>x.id===id);if(!s)return;if(s.skupina)C.sluzby.filter(x=>x.skupina===s.skupina).forEach(x=>picked.delete(x.id));picked.add(id)}
 C.sluzby.forEach(s=>{
   const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.id=s.id;b.setAttribute('aria-pressed','false');
-  b.innerHTML=`<span class="bx" aria-hidden="true"></span><span><b>${s.nazev}</b>${s.popis?`<em>${s.popis}</em>`:''}<small>orientačně od ${s.cena?kc(s.cena):'— Kč'} ${s.typ==='mesicne'?'<span class="t-m">měsíčně</span>':'<span class="t-j">jednorázově</span>'}</small></span>`;
+  b.innerHTML=`<span class="bx" aria-hidden="true"></span><span><b>${nm(s)}</b>${ds(s)?`<em>${ds(s)}</em>`:''}<small>${T.od} ${P(s)?kc(P(s)):NA} ${s.typ==='mesicne'?`<span class="t-m">${T.m}</span>`:`<span class="t-j">${T.j}</span>`}</small></span>`;
   b.addEventListener('click',()=>{if(picked.has(s.id))picked.delete(s.id);else{pick(s.id)}calc();guideReact('premysli')});
   opts.appendChild(b);
 });
@@ -35,7 +47,7 @@ $$('#freq button').forEach(b=>b.addEventListener('click',()=>{freq=b.dataset.f;$
 $$('#aipick button').forEach(b=>b.addEventListener('click',()=>$$('#aipick button').forEach(x=>x.setAttribute('aria-pressed',x===b))));
 let shown=0;
 function animateTo(v){
-  const el=$('#total'); if(v===null){el.textContent='— Kč';shown=0;return}
+  const el=$('#total'); if(v===null){el.textContent=NA;shown=0;return}
   if(reduce){el.textContent=kc(v);shown=v;return}
   const from=shown,t0=performance.now();
   (function step(t){const p=Math.min(1,(t-t0)/500),e=1-Math.pow(1-p,3);el.textContent=kc(Math.round(from+(v-from)*e));if(p<1)requestAnimationFrame(step)})(t0);
@@ -44,31 +56,31 @@ function animateTo(v){
 function calc(){
   $$('.opt').forEach(b=>b.setAttribute('aria-pressed',picked.has(b.dataset.id)));
   const sel=C.sluzby.filter(s=>picked.has(s.id)), lines=$('#lines');
-  lines.innerHTML=sel.length?sel.map(s=>`<li><span>${s.nazev}</span><b>orientačně od ${s.cena?kc(s.cena):'— Kč'}</b></li>`).join(''):'<li class="empty">Zatím nic nevybráno</li>';
+  lines.innerHTML=sel.length?sel.map(s=>`<li><span>${nm(s)}</span><b>${T.od} ${P(s)?kc(P(s)):NA}</b></li>`).join(''):`<li class="empty">${T.none}</li>`;
   const monthly=sel.filter(s=>s.typ==='mesicne'), once=sel.filter(s=>s.typ!=='mesicne');
-  const known=sel.every(s=>typeof s.cena==='number');
+  const known=sel.every(s=>typeof P(s)==='number');
   const onlyOnce=sel.length>0&&monthly.length===0;
   $$('#freq button').forEach(b=>{b.disabled=onlyOnce;b.setAttribute('aria-pressed',!onlyOnce&&b.dataset.f===freq)});
   $('#freqnote').hidden=!onlyOnce;
-  let total=null, sub='měsíčně, orientačně';
+  let total=null, sub=T.msub;
   if(sel.length&&known){
-    const m=monthly.reduce((a,s)=>a+s.cena,0), o=once.reduce((a,s)=>a+s.cena,0);
-    const mm=freq==='12'?Math.round(m*(1-C.sleva12mesicu)):m;
-    if(m){total=mm;sub=`měsíčně${freq==='12'?' při smlouvě na 12 měsíců':''}${o?' + '+kc(o)+' jednorázově':''}, orientačně`}
-    else{total=o;sub='jednorázově, orientačně'}
-  } else if(sel.length){sub='přesná cena po domluvě'}
+    const m=monthly.reduce((a,s)=>a+P(s),0), o=once.reduce((a,s)=>a+P(s),0);
+    const mm=freq==='12'?(EN?Math.ceil(m*(1-C.sleva12mesicu)/10)*10:Math.round(m*(1-C.sleva12mesicu))):m;
+    if(m){total=mm;sub=`${T.m}${freq==='12'?T.m12:''}${o?' + '+kc(o)+T.plus:''}${T.est}`}
+    else{total=o;sub=T.jsub}
+  } else if(sel.length){sub=T.deal}
   $('#totalsub').textContent=sub; animateTo(total);
 }
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{pick(a.dataset.pick);calc()}));
 $('#poptavka').addEventListener('submit',e=>{
   e.preventDefault();
   if($('#web').value || Date.now()-loadedAt<4000) return; // robot: vyplnil skryté pole nebo odeslal moc rychle
-  const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+s.nazev).join('\n')||'- (nic nevybráno)';
-  const f={'m':'Měsíčně','12':'Na 12 měsíců (smlouva na 12 měsíců)'}[freq];
+  const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+nm(s)).join('\n')||T.nic;
+  const f={'m':T.fm,'12':T.f12}[freq];
   const ai=$$('#aipick button').find(b=>b.getAttribute('aria-pressed')==='true').textContent;
-  const body=`Dobrý den,\n\nchci se domluvit na přesné nabídce.\n\nSlužby:\n${sel}\nFrekvence: ${f}\nAI: ${ai}\nMůj e-mail: ${$('#email').value}\n`;
-  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Poptávka z webu Frekls')}&body=${encodeURIComponent(body)}`;
-  guideReact('radost','Díky! <b>Brzy se ozveme</b> ✦');
+  const body=T.body(sel,f,ai,$('#email').value);
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent(T.subj)}&body=${encodeURIComponent(body)}`;
+  guideReact('radost',T.thx);
 });
 calc();
 
@@ -94,7 +106,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
 $$('#tog button').forEach(b=>b.addEventListener('click',()=>{
   $$('#tog button').forEach(x=>x.setAttribute('aria-pressed',x===b));
   const h=b.dataset.p==='human'; $('#p-human').hidden=!h; $('#p-ai').hidden=h;
-  guideReact(h?'bryle':'zakladni', h?'Čistě lidsky? <b>Beru brýle a tužku.</b>':'S AI to <b>jde rychleji</b> ✦');
+  guideReact(h?'bryle':'zakladni', h?T.hum:T.ai);
 }));
 
 /* robot guide: shows only at a few sections, each bubble once, can be switched off */
@@ -109,7 +121,7 @@ function show(pose,text){
 }
 function guideReact(pose,text){ if(G.classList.contains('on')||text) show(pose,text) }
 $('#gno').addEventListener('click',()=>{off=true;G.classList.remove('on');try{localStorage.setItem('frekls-robot','off')}catch(e){}});
-gimg.addEventListener('click',()=>show('mrka','Ahoj ✦ Kdyby něco, <b>napiš nám</b>.'));
+gimg.addEventListener('click',()=>show('mrka',T.hi));
 const gio=new IntersectionObserver(es=>es.forEach(e=>{
   if(!e.isIntersecting)return; const s=e.target, id=s.id;
   if(said.has(id)) show(s.dataset.robot); else {said.add(id); show(s.dataset.robot,s.dataset.say)}

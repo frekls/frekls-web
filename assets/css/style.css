@@ -283,3 +283,9 @@ footer{background:#060607;color:var(--mute);padding:70px 0 36px;border-top:1px s
 .where b{color:var(--tx2);font-weight:600}
 
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nr{display:flex;align-items:center;gap:18px}
+.lang{display:flex;align-items:center;gap:6px;font:500 12px/1 var(--mono,"JetBrains Mono",monospace);letter-spacing:.12em}
+.lang a{color:var(--mute,#8a8580);padding:8px 4px;transition:color .2s}
+.lang a:hover{color:var(--gold)}
+.lang a[aria-current]{color:var(--gold);border-bottom:1px solid var(--gold)}
+.lang span{color:#3a3a40}
