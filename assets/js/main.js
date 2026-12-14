@@ -16,6 +16,11 @@ requestAnimationFrame(()=>{$$('.hero .slogan .w').forEach((w,i)=>w.style.transit
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
 $$('.rv').forEach((el,i)=>{el.style.transitionDelay=((i%3)*0.08)+'s';io.observe(el)});
 
+/* e-mail poskládaný až v prohlížeči – roboti ho v kódu nenajdou */
+const MAIL=window.FREKLS_CENY.email.join('@');
+$$('.js-mail').forEach(a=>{a.href='mailto:'+MAIL;a.textContent=MAIL});
+const loadedAt=Date.now();
+
 /* calculator */
 const C=window.FREKLS_CENY, opts=$('#opts'), picked=new Set();
 let freq='m';
@@ -57,11 +62,12 @@ function calc(){
 $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{pick(a.dataset.pick);calc()}));
 $('#poptavka').addEventListener('submit',e=>{
   e.preventDefault();
+  if($('#web').value || Date.now()-loadedAt<4000) return; // robot: vyplnil skryté pole nebo odeslal moc rychle
   const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+s.nazev).join('\n')||'- (nic nevybráno)';
   const f={'m':'Měsíčně','12':'Na 12 měsíců (smlouva na 12 měsíců)'}[freq];
   const ai=$$('#aipick button').find(b=>b.getAttribute('aria-pressed')==='true').textContent;
   const body=`Dobrý den,\n\nchci se domluvit na přesné nabídce.\n\nSlužby:\n${sel}\nFrekvence: ${f}\nAI: ${ai}\nMůj e-mail: ${$('#email').value}\n`;
-  location.href=`mailto:${C.email}?subject=${encodeURIComponent('Poptávka z webu Frekls')}&body=${encodeURIComponent(body)}`;
+  location.href=`mailto:${MAIL}?subject=${encodeURIComponent('Poptávka z webu Frekls')}&body=${encodeURIComponent(body)}`;
   guideReact('radost','Díky! <b>Brzy se ozveme</b> ✦');
 });
 calc();

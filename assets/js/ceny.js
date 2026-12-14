@@ -23,5 +23,5 @@ window.FREKLS_CENY = {
   // sleva při smlouvě na 12 měsíců (0.1 = 10 %)
   sleva12mesicu: 0.1,
   // kam chodí poptávky z kalkulačky
-  email: "hello@ohmyads.cz"
+  email: ["hello","ohmyads.cz"]  // adresa poskládaná až v prohlížeči (proti robotům)
 };

@@ -281,3 +281,5 @@ footer{background:#060607;color:var(--mute);padding:70px 0 36px;border-top:1px s
 @media(max-width:860px){.qas{grid-template-columns:1fr}}
 .where{font-size:13px;line-height:1.7;color:#6E6660;margin-top:30px;max-width:980px}
 .where b{color:var(--tx2);font-weight:600}
+
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
