@@ -5,6 +5,7 @@
   popis: nepovinný malý popisek pod názvem.
   eur: cena v eurech pro anglickou verzi (přepočet 24 Kč/€, zaokrouhleno nahoru na 50 €) – klidně přepiš.
   en / popis_en: název a popisek pro anglickou verzi webu (frekls.cz/en/).
+  varianty: po zaškrtnutí služby se pod ní rozbalí volby (první je předvybraná); cena se bere z vybrané volby.
   skupina: služby se stejnou skupinou se navzájem vylučují (jde vybrat jen jednu).
 */
 window.FREKLS_CENY = {
@@ -14,7 +15,11 @@ window.FREKLS_CENY = {
     { id: "obsah",            nazev: "Obsah/produkce pro sociální sítě",             cena: 26000, eur: 1100, typ: "mesicne", en: "Social media content & production" },
     { id: "ugc",              nazev: "UGC produkce",                 cena: 12000, eur: 500, typ: "mesicne", en: "UGC production" },
     { id: "sprava-fb-ig",     nazev: "Správa Facebooku a Instagramu", cena: 12000, eur: 500, typ: "mesicne", en: "Facebook & Instagram management" },
-    { id: "grafika",          nazev: "Grafika",                      popis: "logo a brand identity",            cena: 28000, eur: 1200, typ: "jednorazove", en: "Design", popis_en: "logo & brand identity" },
+    { id: "grafika",          nazev: "Grafika",                      popis: "logo a brand identity",            typ: "jednorazove", en: "Design", popis_en: "logo & brand identity",
+      varianty: [
+        { id: "logo",     nazev: "Chci jen logo",                 kratce: "logo",              cena: 16000, eur: 700,  en: "Just a logo",          kratce_en: "logo" },
+        { id: "identita", nazev: "Chci celou vizuální identitu",  kratce: "vizuální identita", cena: 39000, eur: 1650, en: "Full visual identity", kratce_en: "visual identity" }
+      ] },
     { id: "merch",            nazev: "Merch",                        popis: "zařídíme od návrhu po produkt",    cena: 22000, eur: 950, typ: "jednorazove", en: "Merch", popis_en: "from design to finished product" },
     { id: "influenceri",      nazev: "Spolupráce s influencery",     cena: 9000, eur: 400, typ: "mesicne", en: "Influencer collaborations" },
     { id: "copywriting",      nazev: "Copywriting",                  cena: 8000, eur: 350, typ: "mesicne", en: "Copywriting" },

@@ -34,14 +34,31 @@ $$('.js-mail').forEach(a=>{a.href='mailto:'+MAIL;a.textContent=MAIL});
 const loadedAt=Date.now();
 
 /* calculator */
-const C=window.FREKLS_CENY, opts=$('#opts'), picked=new Set();
+const C=window.FREKLS_CENY, opts=$('#opts'), picked=new Set(), varSel={};
+const V=s=>s.varianty?(s.varianty.find(v=>v.id===varSel[s.id])||s.varianty[0]):null;
+const PS=s=>{const v=V(s);return v?P(v):P(s)};
+const PMIN=s=>s.varianty?Math.min(...s.varianty.map(P)):P(s);
+const NS=s=>{const v=V(s);return v?`${nm(s)} – ${EN?(v.kratce_en||v.en):(v.kratce||v.nazev)}`:nm(s)};
 let freq='m';
 function pick(id){const s=C.sluzby.find(x=>x.id===id);if(!s)return;if(s.skupina)C.sluzby.filter(x=>x.skupina===s.skupina).forEach(x=>picked.delete(x.id));picked.add(id)}
 C.sluzby.forEach(s=>{
+  const w=document.createElement('div');w.className='optw';
   const b=document.createElement('button');b.type='button';b.className='opt';b.dataset.id=s.id;b.setAttribute('aria-pressed','false');
-  b.innerHTML=`<span class="bx" aria-hidden="true"></span><span><b>${nm(s)}</b>${ds(s)?`<em>${ds(s)}</em>`:''}<small>${T.od} ${P(s)?kc(P(s)):NA} ${s.typ==='mesicne'?`<span class="t-m">${T.m}</span>`:`<span class="t-j">${T.j}</span>`}</small></span>`;
+  b.innerHTML=`<span class="bx" aria-hidden="true"></span><span><b>${nm(s)}</b>${ds(s)?`<em>${ds(s)}</em>`:''}<small>${T.od} ${PMIN(s)?kc(PMIN(s)):NA} ${s.typ==='mesicne'?`<span class="t-m">${T.m}</span>`:`<span class="t-j">${T.j}</span>`}</small></span>`;
   b.addEventListener('click',()=>{if(picked.has(s.id))picked.delete(s.id);else{pick(s.id)}calc();guideReact('premysli')});
-  opts.appendChild(b);
+  w.appendChild(b);
+  if(s.varianty){
+    if(s.varianty.length) b.setAttribute('aria-expanded','false');
+    const vs=document.createElement('div');vs.className='vars';vs.dataset.for=s.id;vs.setAttribute('role','radiogroup');vs.setAttribute('aria-label',nm(s));
+    s.varianty.forEach((v,i)=>{
+      const vb=document.createElement('button');vb.type='button';vb.className='var';vb.dataset.v=v.id;vb.setAttribute('role','radio');vb.setAttribute('aria-checked',i===0);
+      vb.innerHTML=`<span class="dot" aria-hidden="true"></span><span>${EN?v.en:v.nazev}<small>${T.od} ${kc(P(v))}</small></span>`;
+      vb.addEventListener('click',()=>{varSel[s.id]=v.id;calc()});
+      vs.appendChild(vb);
+    });
+    w.appendChild(vs);
+  }
+  opts.appendChild(w);
 });
 $$('#freq button').forEach(b=>b.addEventListener('click',()=>{freq=b.dataset.f;$$('#freq button').forEach(x=>x.setAttribute('aria-pressed',x===b));calc()}));
 $$('#aipick button').forEach(b=>b.addEventListener('click',()=>$$('#aipick button').forEach(x=>x.setAttribute('aria-pressed',x===b))));
@@ -54,17 +71,18 @@ function animateTo(v){
   shown=v;
 }
 function calc(){
-  $$('.opt').forEach(b=>b.setAttribute('aria-pressed',picked.has(b.dataset.id)));
+  $$('.opt').forEach(b=>{const on=picked.has(b.dataset.id);b.setAttribute('aria-pressed',on);if(b.hasAttribute('aria-expanded'))b.setAttribute('aria-expanded',on)});
+  $$('.vars').forEach(vs=>{const s=C.sluzby.find(x=>x.id===vs.dataset.for),on=picked.has(s.id);vs.classList.toggle('open',on);vs.querySelectorAll('.var').forEach(vb=>{vb.setAttribute('aria-checked',vb.dataset.v===V(s).id);vb.tabIndex=on?0:-1})});
   const sel=C.sluzby.filter(s=>picked.has(s.id)), lines=$('#lines');
-  lines.innerHTML=sel.length?sel.map(s=>`<li><span>${nm(s)}</span><b>${T.od} ${P(s)?kc(P(s)):NA}</b></li>`).join(''):`<li class="empty">${T.none}</li>`;
+  lines.innerHTML=sel.length?sel.map(s=>`<li><span>${NS(s)}</span><b>${T.od} ${PS(s)?kc(PS(s)):NA}</b></li>`).join(''):`<li class="empty">${T.none}</li>`;
   const monthly=sel.filter(s=>s.typ==='mesicne'), once=sel.filter(s=>s.typ!=='mesicne');
-  const known=sel.every(s=>typeof P(s)==='number');
+  const known=sel.every(s=>typeof PS(s)==='number');
   const onlyOnce=sel.length>0&&monthly.length===0;
   $$('#freq button').forEach(b=>{b.disabled=onlyOnce;b.setAttribute('aria-pressed',!onlyOnce&&b.dataset.f===freq)});
   $('#freqnote').hidden=!onlyOnce;
   let total=null, sub=T.msub;
   if(sel.length&&known){
-    const m=monthly.reduce((a,s)=>a+P(s),0), o=once.reduce((a,s)=>a+P(s),0);
+    const m=monthly.reduce((a,s)=>a+PS(s),0), o=once.reduce((a,s)=>a+PS(s),0);
     const mm=freq==='12'?(EN?Math.ceil(m*(1-C.sleva12mesicu)/10)*10:Math.round(m*(1-C.sleva12mesicu))):m;
     if(m){total=mm;sub=`${T.m}${freq==='12'?T.m12:''}${o?' + '+kc(o)+T.plus:''}${T.est}`}
     else{total=o;sub=T.jsub}
@@ -75,7 +93,7 @@ $$('[data-pick]').forEach(a=>a.addEventListener('click',()=>{pick(a.dataset.pick
 $('#poptavka').addEventListener('submit',e=>{
   e.preventDefault();
   if($('#web').value || Date.now()-loadedAt<4000) return; // robot: vyplnil skryté pole nebo odeslal moc rychle
-  const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+nm(s)).join('\n')||T.nic;
+  const sel=C.sluzby.filter(s=>picked.has(s.id)).map(s=>'- '+NS(s)).join('\n')||T.nic;
   const f={'m':T.fm,'12':T.f12}[freq];
   const ai=$$('#aipick button').find(b=>b.getAttribute('aria-pressed')==='true').textContent;
   const body=T.body(sel,f,ai,$('#email').value);
