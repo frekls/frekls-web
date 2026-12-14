@@ -48,7 +48,7 @@ nav.main ul a:hover{color:var(--gold)}
 .hero h1.eyebrow{font-weight:500;margin:0}
 .hero .slogan{font:400 clamp(42px,6.2vw,96px)/.95 var(--serif);letter-spacing:-.03em;margin:24px 0 28px}
 .hero .slogan .ln{display:block;white-space:nowrap}
-.hero .slogan .w{display:inline-block;opacity:0;transform:translateY(40px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.hero .slogan .w{display:inline-block;transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .js .hero:not(.on) .slogan .w{opacity:0;transform:translateY(40px)}
 .hero p.lead{font-size:clamp(18px,1.6vw,21px);color:var(--tx2);max-width:600px;margin-bottom:36px}
 .ctas{display:flex;gap:12px;flex-wrap:wrap}
